@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Cart System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 font-sans p-6">
+  <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">🛒 Simple Cart System</h1>
+
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!-- PRODUCT LIST -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-xl font-semibold text-blue-600 mb-4 text-center">Products</h2>
+
+      <div class="space-y-4">
+        <div class="bg-blue-100 rounded-xl p-4 flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-blue-800">Coca-Cola (1.5L)</h3>
+            <p class="text-sm text-gray-600">Refreshing soft drink</p>
+            <p class="font-semibold">₱75</p>
+          </div>
+          <button class="add bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700"
+                  data-name="Coca-Cola (1.5L)" data-price="75">Add</button>
+        </div>
+
+        <div class="bg-blue-100 rounded-xl p-4 flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-blue-800">SkyFlakes Crackers</h3>
+            <p class="text-sm text-gray-600">Crunchy and light</p>
+            <p class="font-semibold">₱15</p>
+          </div>
+          <button class="add bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700"
+                  data-name="SkyFlakes Crackers" data-price="15">Add</button>
+        </div>
+
+        <div class="bg-blue-100 rounded-xl p-4 flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-blue-800">Nescafé 3-in-1</h3>
+            <p class="text-sm text-gray-600">Instant coffee mix</p>
+            <p class="font-semibold">₱12</p>
+          </div>
+          <button class="add bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700"
+                  data-name="Nescafé 3-in-1" data-price="12">Add</button>
+        </div>
+
+        <div class="bg-blue-100 rounded-xl p-4 flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-blue-800">Lucky Me Pancit Canton</h3>
+            <p class="text-sm text-gray-600">Classic instant noodles</p>
+            <p class="font-semibold">₱18</p>
+          </div>
+          <button class="add bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700"
+                  data-name="Lucky Me Pancit Canton" data-price="18">Add</button>
+        </div>
+
+        <div class="bg-blue-100 rounded-xl p-4 flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-blue-800">Oishi Prawn Crackers</h3>
+            <p class="text-sm text-gray-600">Savory shrimp-flavored chips</p>
+            <p class="font-semibold">₱10</p>
+          </div>
+          <button class="add bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700"
+                  data-name="Oishi Prawn Crackers" data-price="10">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-xl font-semibold text-blue-600 mb-4 text-center">Your Cart</h2>
+      <ul id="cartList" class="space-y-2"></ul>
+      <hr class="my-4">
+      <p class="text-lg font-semibold text-blue-800 text-center">
+        Total: ₱<span id="total">0</span>
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".add");
+      const cartList = document.getElementById("cartList");
+      const totalEl = document.getElementById("total");
+
+      let total = 0;
+
+      buttons.forEach(button => {
+        button.addEventListener("click", (e) => {
+          const name = e.target.getAttribute("data-name");
+          const price = parseFloat(e.target.getAttribute("data-price"));
+          
+          const li = document.createElement("li");
+          li.textContent = `${name} - ₱${price}`;
+          li.className = "bg-blue-50 p-2 rounded-md text-blue-800 shadow";
+
+          cartList.appendChild(li);
+          total += price;
+          totalEl.textContent = total.toFixed(2);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
