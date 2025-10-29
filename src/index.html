@@ -9,7 +9,7 @@
 <body class="bg-blue-50 font-sans p-6">
   <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">🛒 Simple Cart System</h1>
 
-  <div class="grid md:grid-cols-2 gap-8">
+  <div class="grid md:grid-cols-2 gap-8" id="main">
 
     <!-- PRODUCT LIST -->
     <div class="bg-white rounded-2xl shadow-lg p-6">
@@ -79,30 +79,6 @@
     </div>
 
   </div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const buttons = document.querySelectorAll(".add");
-      const cartList = document.getElementById("cartList");
-      const totalEl = document.getElementById("total");
-
-      let total = 0;
-
-      buttons.forEach(button => {
-        button.addEventListener("click", (e) => {
-          const name = e.target.getAttribute("data-name");
-          const price = parseFloat(e.target.getAttribute("data-price"));
-          
-          const li = document.createElement("li");
-          li.textContent = `${name} - ₱${price}`;
-          li.className = "bg-blue-50 p-2 rounded-md text-blue-800 shadow";
-
-          cartList.appendChild(li);
-          total += price;
-          totalEl.textContent = total.toFixed(2);
-        });
-      });
-    });
-  </script>
+  <script src="./process.js"></script>
 </body>
 </html>
